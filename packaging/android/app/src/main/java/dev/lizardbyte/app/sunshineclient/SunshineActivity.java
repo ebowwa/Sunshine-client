@@ -1,6 +1,8 @@
 package dev.lizardbyte.app.sunshineclient;
 
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -18,6 +20,35 @@ public final class SunshineActivity extends SDLActivity {
             startupCover.setBackgroundColor(getColor(R.color.splash_background));
             mLayout.addView(startupCover, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        boolean handled = super.dispatchKeyEvent(event);
+        XrSensorStream.sendKeyInput(event);
+        return handled;
+    }
+
+    @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        boolean handled = super.dispatchGenericMotionEvent(event);
+        sendXrInputMotion(event);
+        return handled;
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        boolean handled = super.dispatchTouchEvent(event);
+        sendXrInputMotion(event);
+        return handled;
+    }
+
+    private void sendXrInputMotion(MotionEvent event) {
+        if (!XrSensorStream.isRunning()) return;
+        View decor = getWindow() != null ? getWindow().getDecorView() : null;
+        int width = decor != null ? decor.getWidth() : 0;
+        int height = decor != null ? decor.getHeight() : 0;
+        XrSensorStream.sendMotionInput(event, width, height);
     }
 
     /** Called from the SDL thread after the splash framebuffer has been presented. */
