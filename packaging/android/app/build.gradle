@@ -10,6 +10,13 @@ plugins {
     id 'com.android.application' version '9.5.3'
 }
 
+dependencies {
+    implementation 'androidx.xr.runtime:runtime:1.0.0-alpha12'
+    implementation 'androidx.xr.scenecore:scenecore:1.0.0-alpha13'
+    implementation 'androidx.xr.arcore:arcore:1.0.0-alpha12'
+    implementation 'androidx.activity:activity:1.10.0'
+}
+
 abstract class StageSunshineAssets extends DefaultTask {
     @InputDirectory
     @PathSensitive(PathSensitivity.RELATIVE)
@@ -161,7 +168,7 @@ android {
     namespace = 'dev.lizardbyte.app.sunshineclient'
     compileSdk = providers.gradleProperty('sunshineCompileSdk').get().toInteger()
     buildToolsVersion = providers.gradleProperty('sunshineBuildTools').get()
-    enableKotlin = false
+    enableKotlin = true
     ndkVersion = pinnedNdk
 
     defaultConfig {
